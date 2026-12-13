@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { createDonation, deleteDonation, getDonations, updateDonation } from "../controllers/donationController.js";
+import { protect, adminOnly } from "../middleware/auth.js";
+const router = Router();
+router.use(protect);
+router.get("/", getDonations);
+router.post("/", adminOnly, createDonation);
+router.put("/:id", adminOnly, updateDonation);
+router.delete("/:id", adminOnly, deleteDonation);
+export default router;

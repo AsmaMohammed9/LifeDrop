@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { createRequest, deleteRequest, getRequests, updateRequest } from "../controllers/requestController.js";
+import { protect, adminOnly } from "../middleware/auth.js";
+const router = Router();
+router.use(protect);
+router.get("/", getRequests);
+router.post("/", adminOnly, createRequest);
+router.put("/:id", adminOnly, updateRequest);
+router.delete("/:id", adminOnly, deleteRequest);
+export default router;
