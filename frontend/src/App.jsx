@@ -8,7 +8,7 @@ import Requests from "./pages/Requests";
 import Inventory from "./pages/Inventory";
 import Donation from "./pages/Donation";
 import Location from "./pages/Location";
-import About from "./pages/About";
+
 
 function Protected({children}) {
   const { token, user }=useSelector(s=>s.auth);
@@ -23,7 +23,6 @@ export default function App(){
       <Route path="donor-management" element={<Donors/>}/>
       <Route path="donation" element={<Donation/>}/>
       <Route path="location" element={<Location/>}/>
-      <Route path="about" element={<About/>}/>
       <Route path="requests" element={<Requests/>}/>
       <Route path="inventory" element={<Inventory/>}/>
     </Route>

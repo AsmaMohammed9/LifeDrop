@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { Activity, Droplet, LayoutDashboard, Users, ClipboardList, Boxes, LogOut, HeartHandshake, MapPin, Info } from "lucide-react";
+import { Activity, Droplet, LayoutDashboard, Users, ClipboardList, Boxes, LogOut, HeartHandshake, MapPin } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { logout } from "../features/auth/authSlice";
@@ -11,7 +11,7 @@ export default function Layout() {
   const links = [
     ["/", "Dashboard", LayoutDashboard], ["/donors", "Donor Management", Users],
     ["/donation", "Donation", HeartHandshake], ["/location", "Location", MapPin],
-    ["/requests", "Blood Requests", ClipboardList], ["/inventory", "Inventory", Boxes], ["/about", "About Us", Info]
+    ["/requests", "Blood Requests", ClipboardList], ["/inventory", "Inventory", Boxes]
   ];
   return <div className="app-shell">
     <aside className="sidebar">
